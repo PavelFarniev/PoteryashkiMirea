@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет — Потеряшки МИРЭА{% endblock %}
+{% block content %}
+<div class="shell page">
+  <div class="page-heading">
+    <div><p class="eyebrow">{{ user.role_label }}</p><h1>Личный кабинет</h1><p class="page-intro">{{ user.display_name }}</p></div>
+    <div class="form-actions">
+      {% if user.can_moderate %}<a class="btn btn-dark" href="{% url 'moderation' %}">Модерация</a>{% endif %}
+      {% if user.is_superuser %}<a class="btn btn-outline" href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+      <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="btn btn-outline" type="submit">Выйти</button></form>
+    </div>
+  </div>
+  <nav class="tabs dashboard-tabs" aria-label="Разделы личного кабинета">
+    <a href="{% url 'dashboard' %}" {% if not saved %}aria-current="page"{% endif %}>Мои объявления</a>
+    <a href="{% url 'dashboard' %}?tab=saved" {% if saved %}aria-current="page"{% endif %}>Избранное</a>
+  </nav>
+  {% if page_obj.object_list %}
+    <div class="listing-grid">{% for listing in page_obj %}{% include 'board/card.html' %}{% endfor %}</div>
+    {% include 'partials/pagination.html' %}
+  {% else %}
+    <section class="empty-panel">
+      <span class="section-icon">{% if saved %}{% include 'partials/icon.html' with name='bookmark' %}{% else %}{% include 'partials/icon.html' with name='box' %}{% endif %}</span>
+      {% if saved %}<h2>Избранное пусто</h2><p>Сохраните объявление, чтобы вернуться к нему позже.</p><a class="btn btn-dark" href="{% url 'catalog' %}#listings">К объявлениям</a>
+      {% else %}<h2>У вас пока нет объявлений</h2><a class="btn btn-dark" href="{% url 'listing-create' %}">Создать объявление</a>{% endif %}
+    </section>
+  {% endif %}
+</div>
+{% endblock %}
