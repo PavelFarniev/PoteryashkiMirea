@@ -60,7 +60,6 @@ class Listing(models.Model):
     MODERATOR_TRANSITIONS = {
         Status.PENDING: (Status.PUBLISHED, Status.REJECTED),
         Status.PUBLISHED: (Status.HIDDEN,),
-        Status.HIDDEN: (Status.PUBLISHED,),
         Status.RETURNED: (Status.HIDDEN,),
     }
 
@@ -88,6 +87,10 @@ class Listing(models.Model):
 
     @property
     def moderation_targets(self):
+        if self.status == self.Status.HIDDEN:
+            decision = self.moderation_actions.filter(to_status=self.Status.HIDDEN).first()
+            if decision and decision.from_status in self.PUBLIC_STATUSES:
+                return (decision.from_status,)
         return self.MODERATOR_TRANSITIONS.get(self.status, ())
 
     def can_view(self, user):
