@@ -1,0 +1,49 @@
+digraph Classes {
+    graph [bgcolor="transparent", pad=0.18, rankdir=TB, nodesep=0.42, ranksep=0.65, splines=polyline]
+    node [shape=plain, fontname="Arial", fontsize=11]
+    edge [arrowhead=none, arrowtail=none, color="#566271", fontcolor="#374453", fontname="Arial", fontsize=10, labeldistance=1.55]
+
+    abstract_user [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#edf0f3"><I>«abstract»</I><BR/><B>AbstractUser</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ username: str<BR ALIGN="LEFT"/>+ is_superuser: bool</TD></TR>
+      </TABLE>>]
+    user [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>User</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ role: Role</TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ can_moderate: bool<BR ALIGN="LEFT"/>+ role_label: str<BR ALIGN="LEFT"/>+ display_name: str</TD></TR>
+      </TABLE>>]
+    listing [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>Listing</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ title: str<BR ALIGN="LEFT"/>+ kind: Kind<BR ALIGN="LEFT"/>+ status: Status<BR ALIGN="LEFT"/>+ event_date: date</TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ can_view(user): bool<BR ALIGN="LEFT"/>+ can_edit(user): bool<BR ALIGN="LEFT"/>+ moderation_targets: tuple</TD></TR>
+      </TABLE>>]
+    comment [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>Comment</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ body: str<BR ALIGN="LEFT"/>+ is_hidden: bool<BR ALIGN="LEFT"/>+ created_at: datetime</TD></TR>
+      </TABLE>>]
+    bookmark [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>Bookmark</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ created_at: datetime</TD></TR>
+      </TABLE>>]
+    action [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>ModerationAction</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ from_status: Status<BR ALIGN="LEFT"/>+ to_status: Status<BR ALIGN="LEFT"/>+ note: str<BR ALIGN="LEFT"/>+ created_at: datetime</TD></TR>
+      </TABLE>>]
+
+    { rank=same; comment; bookmark; action }
+    comment -> bookmark -> action [style=invis, weight=15]
+    abstract_user -> user [dir=back, arrowtail=empty, weight=20]
+    user -> listing [taillabel="1", headlabel="0..*", label="автор", weight=20]
+    listing -> comment [taillabel="1", headlabel="0..*"]
+    listing -> bookmark [taillabel="1", headlabel="0..*"]
+    listing -> action [taillabel="1", headlabel="0..*"]
+    user -> comment [taillabel="1", headlabel="0..*"]
+    user -> bookmark [taillabel="1", headlabel="0..*"]
+    user -> action [taillabel="0..1", headlabel="0..*"]
+}
