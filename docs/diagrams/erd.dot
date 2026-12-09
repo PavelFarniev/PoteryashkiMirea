@@ -1,0 +1,41 @@
+digraph ERD {
+    graph [bgcolor="transparent", pad=0.18, rankdir=TB, nodesep=0.38, ranksep=0.72, splines=polyline]
+    node [shape=plain, fontname="Arial", fontsize=11]
+    edge [dir=both, arrowtail=none, arrowhead=none, color="#566271", fontcolor="#374453", fontname="Arial", fontsize=10, labeldistance=1.5]
+
+    users [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>board_user</B></TD></TR>
+        <TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>UQ username<BR ALIGN="LEFT"/>password, first_name, last_name<BR ALIGN="LEFT"/>role, is_active, is_staff, is_superuser</TD></TR>
+      </TABLE>>]
+    listings [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>board_listing</B></TD></TR>
+        <TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK author_id<BR ALIGN="LEFT"/>kind, status, title, description<BR ALIGN="LEFT"/>category, campus, location, event_date<BR ALIGN="LEFT"/>photo, created_at, updated_at</TD></TR>
+      </TABLE>>]
+    comments [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>board_comment</B></TD></TR>
+        <TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK author_id, listing_id<BR ALIGN="LEFT"/>body, is_hidden, created_at</TD></TR>
+      </TABLE>>]
+    bookmarks [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>board_bookmark</B></TD></TR>
+        <TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK user_id, listing_id<BR ALIGN="LEFT"/>created_at<BR ALIGN="LEFT"/>UQ (user_id, listing_id)</TD></TR>
+      </TABLE>>]
+    actions [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#e4edf8"><B>board_moderationaction</B></TD></TR>
+        <TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK listing_id, actor_id (NULL)<BR ALIGN="LEFT"/>from_status, to_status<BR ALIGN="LEFT"/>note, created_at</TD></TR>
+      </TABLE>>]
+
+    { rank=same; comments; bookmarks; actions }
+    comments -> bookmarks -> actions [style=invis, dir=none, weight=15]
+    users -> listings [taillabel="1", headlabel="0..*", weight=20]
+    listings -> comments [taillabel="1", headlabel="0..*"]
+    listings -> bookmarks [taillabel="1", headlabel="0..*"]
+    listings -> actions [taillabel="1", headlabel="0..*"]
+    users -> comments [taillabel="1", headlabel="0..*"]
+    users -> bookmarks [taillabel="1", headlabel="0..*"]
+    users -> actions [taillabel="0..1", headlabel="0..*"]
+}
