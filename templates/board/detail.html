@@ -23,6 +23,11 @@
       <div class="detail-description">{{ listing.description|linebreaksbr }}</div>
       {% if decision %}<p class="flash error">Причина отклонения: {{ decision.note }}</p>{% endif %}
       <div class="form-actions">
+        {% if listing.accepts_return_claims %}
+          {% if is_listing_owner %}<a class="btn btn-outline" href="{% url 'claim-list' %}">Заявки на возврат</a>
+          {% elif has_return_claim %}<a class="btn btn-outline" href="{% url 'claim-list' %}?tab=sent">Моя заявка</a>
+          {% else %}<a class="btn btn-yellow" href="{% url 'claim-create' listing.pk %}">{% include 'partials/icon.html' with name='check' %} Это моя вещь</a>{% endif %}
+        {% endif %}
         {% if can_bookmark %}{% include 'partials/bookmark.html' %}{% endif %}
         {% if can_edit %}<a class="btn btn-outline" href="{% url 'listing-edit' listing.pk %}">Редактировать</a>{% endif %}
         {% if can_complete %}

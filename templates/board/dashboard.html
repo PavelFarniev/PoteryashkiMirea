@@ -10,10 +10,11 @@
       <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="btn btn-outline" type="submit">Выйти</button></form>
     </div>
   </div>
-  <nav class="tabs dashboard-tabs" aria-label="Разделы личного кабинета">
-    <a href="{% url 'dashboard' %}" {% if not saved %}aria-current="page"{% endif %}>Мои объявления</a>
-    <a href="{% url 'dashboard' %}?tab=saved" {% if saved %}aria-current="page"{% endif %}>Избранное</a>
-  </nav>
+  {% if saved %}
+    {% include 'partials/dashboard_tabs.html' with active_tab='saved' %}
+  {% else %}
+    {% include 'partials/dashboard_tabs.html' with active_tab='listings' %}
+  {% endif %}
   {% if page_obj.object_list %}
     <div class="listing-grid">{% for listing in page_obj %}{% include 'board/card.html' %}{% endfor %}</div>
     {% include 'partials/pagination.html' %}

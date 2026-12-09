@@ -78,3 +78,25 @@
 .match-heading .section-icon { flex: none; }
 .match-heading h2 { font-size: clamp(1.38rem, 3vw, 1.7rem); margin-bottom: 3px; }
 .match-heading p { color: var(--muted); font-size: .88rem; }
+
+.btn-yellow { background: var(--yellow); color: var(--ink); border-color: #d7a929; }
+.btn-yellow:hover { background: #ffe08e; }
+.claim-form { padding: clamp(18px, 4vw, 32px); }
+.claim-privacy { display: flex; gap: 9px; align-items: center; padding: 11px 13px; background: #f5f1e5; border-radius: 9px; color: var(--muted); font-size: .91rem; }
+.claim-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 15px; border-bottom: 1px solid var(--line); }
+.claim-tabs a { padding: 6px 1px 8px; border-bottom: 2px solid transparent; color: var(--muted); font-size: .91rem; font-weight: 680; }
+.claim-tabs a[aria-current] { border-color: var(--ink); color: var(--ink); }
+.claim-tabs a:hover { color: var(--ink); }
+.claim-list { display: grid; gap: 12px; max-width: 790px; }
+.claim-card { padding: clamp(16px, 3.2vw, 24px); }
+.claim-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; }
+.claim-header h2 { font-size: clamp(1.15rem, 3vw, 1.43rem); }
+.claim-meta { display: flex; flex-wrap: wrap; color: var(--muted); font-size: .84rem; gap: 4px 14px; margin-top: 7px; overflow-wrap: anywhere; }
+.claim-content { display: grid; gap: 5px; margin-block: 13px; padding: 11px 13px; border-radius: 9px; background: #faf8f1; }
+.claim-content dt { font-size: .85rem; font-weight: 720; }
+.claim-content dd { margin: 0; overflow-wrap: anywhere; }
+.claim-content dd + dt { margin-top: 6px; }
+.claim-card .claim-pending { background: #fff0c1; color: #654a06; }
+.claim-card .claim-accepted, .claim-card .claim-completed { background: var(--green-bg); color: var(--green); }
+.claim-card .claim-declined { background: var(--red-bg); color: var(--red); }
+.claim-decision { gap: 10px; }
