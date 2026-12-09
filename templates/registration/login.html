@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Вход — Потеряшки МИРЭА{% endblock %}
+{% block content %}
+<div class="shell account-page">
+  <section class="surface account-panel">
+    <span class="section-icon">{% include 'partials/icon.html' with name='search' %}</span>
+    <h1>Вход на сайт</h1>
+    <p>Войдите, чтобы публиковать объявления, оставлять комментарии и сохранять находки.</p>
+    <form method="post" class="form-stack">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {{ form.non_field_errors }}
+      {% for field in form %}{% include 'partials/field.html' %}{% endfor %}
+      <button class="btn btn-dark" type="submit">Войти</button>
+    </form>
+    <p class="account-switch">Впервые здесь? <a class="text-link" href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Зарегистрироваться</a></p>
+  </section>
+</div>
+{% endblock %}

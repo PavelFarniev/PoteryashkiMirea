@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — Потеряшки МИРЭА{% endblock %}
+{% block content %}
+<div class="shell account-page">
+  <section class="surface account-panel">
+    <span class="section-icon">{% include 'partials/icon.html' with name='plus' %}</span>
+    <h1>Создать аккаунт</h1>
+    <p>Имя будет видно под вашими объявлениями и комментариями.</p>
+    <form method="post" class="form-stack">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {{ form.non_field_errors }}
+      {% for field in form %}{% include 'partials/field.html' %}{% endfor %}
+      <button class="btn btn-dark" type="submit">Зарегистрироваться</button>
+    </form>
+    <p class="account-switch">Есть аккаунт? <a class="text-link" href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Войти</a></p>
+  </section>
+</div>
+{% endblock %}
