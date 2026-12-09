@@ -72,3 +72,9 @@
   .page { padding-top: 25px; }
   .form-grid { grid-template-columns: 1fr; }
 }
+
+.match-section { margin-top: 27px; }
+.match-heading { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.match-heading .section-icon { flex: none; }
+.match-heading h2 { font-size: clamp(1.38rem, 3vw, 1.7rem); margin-bottom: 3px; }
+.match-heading p { color: var(--muted); font-size: .88rem; }

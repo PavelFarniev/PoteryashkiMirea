@@ -31,6 +31,20 @@
       </div>
     </div>
   </article>
+  {% if possible_matches %}
+    <section class="match-section" aria-labelledby="matches-title">
+      <div class="match-heading">
+        <span class="section-icon">{% include 'partials/icon.html' with name='search' %}</span>
+        <div>
+          <h2 id="matches-title">Возможные совпадения</h2>
+          <p>Тот же кампус и категория, разница в датах до {{ match_window_days }} дней.</p>
+        </div>
+      </div>
+      <div class="listing-grid">
+        {% for listing in possible_matches %}{% include 'board/card.html' %}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
   <section id="comments" class="surface discussion" aria-labelledby="comments-title">
     <h2 id="comments-title">Комментарии <span>{{ comments|length }}</span></h2>
     {% for comment in comments %}

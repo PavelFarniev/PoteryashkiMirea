@@ -14,6 +14,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from .forms import CommentForm, FilterForm, ListingForm, ModerationForm, SignUpForm
+from .matching import MATCH_WINDOW_DAYS, find_matches
 from .models import Bookmark, Comment, Listing
 from .services import moderate, save_listing
 
@@ -72,6 +73,8 @@ def detail_page(request, listing, comment_form=None, status=200):
     own = request.user.is_authenticated and request.user.pk == listing.author_id
     return render(request, "board/detail.html", {
         "listing": listing,
+        "possible_matches": find_matches(listing, with_bookmarks(Listing.objects.all(), request.user)),
+        "match_window_days": MATCH_WINDOW_DAYS,
         "comments": listing.comments.filter(is_hidden=False).select_related("author"),
         "comment_form": comment_form if comment_form is not None else CommentForm(),
         "can_edit": listing.can_edit(request.user),
