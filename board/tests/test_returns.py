@@ -22,6 +22,7 @@ class MatchingTests(BoardTestCase):
         other_loss = self.create_listing(kind=Listing.Kind.LOST)
         self.create_listing(category=Listing.Category.OTHER)
         self.create_listing(campus=Listing.Campus.OTHER)
+        self.create_listing(title="Белая зарядка", description="Адаптер с витым проводом")
         for status in (Listing.Status.PENDING, Listing.Status.HIDDEN, Listing.Status.RETURNED):
             self.create_listing(status=status)
 
@@ -37,7 +38,7 @@ class MatchingTests(BoardTestCase):
             event_date=date.fromisoformat(self.data["event_date"]) - timedelta(days=6),
         )
         for index in range(4):
-            self.create_listing(title=f"Чёрный футляр {index}", description="Без следов износа")
+            self.create_listing(title=f"Чёрный футляр {index}", description="Наушники могли остаться на стойке")
         response = self.client.get(self.url("listing-detail"))
         self.assertEqual(response.context["possible_matches"][0], best)
         self.assertEqual(len(response.context["possible_matches"]), 3)
