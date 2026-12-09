@@ -1,0 +1,16 @@
+{% if user.is_authenticated %}
+  <form class="bookmark-form" method="post" action="{% url 'bookmark-change' listing.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <input type="hidden" name="action" value="{% if listing.is_bookmarked %}remove{% else %}add{% endif %}">
+    <button type="submit" class="{% if small %}bookmark-button{% else %}btn btn-outline{% endif %}{% if listing.is_bookmarked %} saved{% endif %}" aria-label="{% if listing.is_bookmarked %}Убрать из избранного{% else %}В избранное{% endif %}">
+      {% include 'partials/icon.html' with name='bookmark' %}
+      {% if not small %}{% if listing.is_bookmarked %}В избранном{% else %}В избранное{% endif %}{% endif %}
+    </button>
+  </form>
+{% else %}
+  {% url 'listing-detail' listing.pk as item_url %}
+  <a class="{% if small %}bookmark-button{% else %}btn btn-outline{% endif %}" href="{% url 'login' %}?next={{ item_url|urlencode }}" aria-label="Войти, чтобы сохранить объявление">
+    {% include 'partials/icon.html' with name='bookmark' %}{% if not small %}В избранное{% endif %}
+  </a>
+{% endif %}

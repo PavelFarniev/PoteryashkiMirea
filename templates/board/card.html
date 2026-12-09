@@ -1,0 +1,21 @@
+<article class="listing-card">
+  <div class="card-media">
+    {% if listing.photo %}<img src="{{ listing.photo.url }}" alt="" width="508" height="508" loading="lazy">
+    {% else %}<div class="card-placeholder {{ listing.kind }}">{% include 'partials/icon.html' with name='box' %}</div>{% endif %}
+    <span class="badge {{ listing.kind }}"><span></span>{{ listing.get_kind_display }}</span>
+    {% if listing.status == 'published' or listing.status == 'returned' %}
+      {% include 'partials/bookmark.html' with small=True %}
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <div class="card-category">
+      <span>{{ listing.get_category_display }}</span>
+      {% if listing.status != 'published' %}<span class="badge status-{{ listing.status }}">{{ listing.get_status_display }}</span>{% endif %}
+    </div>
+    <h3><a class="card-link" href="{% url 'listing-detail' listing.pk %}">{{ listing.title }}</a></h3>
+    <div class="card-meta">
+      <span>{% include 'partials/icon.html' with name='pin' %} {{ listing.get_campus_display }}</span>
+      <time datetime="{{ listing.event_date|date:'Y-m-d' }}">{% include 'partials/icon.html' with name='calendar' %} {{ listing.event_date|date:'j E' }}</time>
+    </div>
+  </div>
+</article>

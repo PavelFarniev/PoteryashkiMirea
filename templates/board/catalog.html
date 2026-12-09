@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Бюро находок РТУ МИРЭА</p>
+      <h1 id="hero-title">Потеряли?<br>Найдём.</h1>
+      <p>Потеряли вещь в кампусе или нашли чужую? Разместите объявление и помогите ей вернуться домой.</p>
+      <div class="hero-actions">
+        <a href="{% url 'listing-create' %}?kind=lost" class="btn btn-dark">{% include 'partials/icon.html' with name='plus' %} Я потерял</a>
+        <a href="{% url 'listing-create' %}?kind=found" class="btn btn-outline">{% include 'partials/icon.html' with name='check' %} Я нашёл</a>
+      </div>
+    </div>
+    <div class="hero-image"><img src="{% static 'board/hero.webp' %}" alt="" width="1200" height="800" fetchpriority="high"></div>
+  </section>
+
+  <section class="catalog" id="listings" aria-labelledby="catalog-title">
+    <div class="section-heading">
+      <h2 id="catalog-title">Доска объявлений</h2>
+      <p><span class="live-dot"></span>{{ active_total }} активных</p>
+    </div>
+    <form class="filter-panel" method="get" action="{% url 'catalog' %}#listings" aria-label="Поиск и фильтры">
+      {% if filters.kind.value %}<input type="hidden" name="kind" value="{{ filters.kind.value }}">{% endif %}
+      <div class="filter-top">
+        <nav class="tabs" aria-label="Тип объявления">
+          {% for value, label in kind_tabs %}
+            {% if value %}<a href="{% querystring kind=value page=None %}#listings" {% if filters.kind.value == value %}aria-current="page"{% endif %}>{{ label }}</a>
+            {% else %}<a href="{% querystring kind=None page=None %}#listings" {% if not filters.kind.value %}aria-current="page"{% endif %}>{{ label }}</a>{% endif %}
+          {% endfor %}
+        </nav>
+        <div class="search-row">
+          <label class="search-input" for="q">{% include 'partials/icon.html' with name='search' %}<span class="sr-only">Поиск по объявлениям</span><input id="q" type="search" name="q" maxlength="100" placeholder="Поиск по объявлениям" value="{{ filters.q.value|default_if_none:'' }}"></label>
+          <button type="submit" class="btn btn-dark">Найти</button>
+        </div>
+      </div>
+      <div class="filter-bottom">
+        <div class="filter-fields">
+          {% for field in filters.visible_fields %}
+            {% if field.name != 'q' and field.name != 'kind' %}
+              <label class="select-wrap" for="{{ field.id_for_label }}"><span class="sr-only">{{ field.label }}</span>{{ field }}</label>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-outline btn-small">{% include 'partials/icon.html' with name='filter' %} Применить</button>
+        {% if request.GET %}<a class="text-link reset-link" href="{% url 'catalog' %}#listings">Сбросить</a>{% endif %}
+      </div>
+      {% for field in filters %}{% if field.errors %}<p class="error-text">{{ field.label }} — {{ field.errors|striptags }}</p>{% endif %}{% endfor %}
+    </form>
+    {% if page_obj.object_list %}
+      <div class="listing-grid">
+        {% for listing in page_obj %}{% include 'board/card.html' %}{% endfor %}
+      </div>
+      {% include 'partials/pagination.html' with anchor='#listings' %}
+    {% else %}
+      <div class="empty-panel">
+        <span class="section-icon">{% include 'partials/icon.html' with name='search' %}</span>
+        <h3>Объявлений нет</h3>
+        {% if request.GET %}<p>Измените поисковый запрос или сбросьте фильтры.</p><a class="btn btn-outline" href="{% url 'catalog' %}#listings">Сбросить фильтры</a>
+        {% else %}<p>Подайте первое объявление о потере или находке.</p><a class="btn btn-dark" href="{% url 'listing-create' %}">Подать объявление</a>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
