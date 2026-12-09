@@ -18,7 +18,7 @@ digraph Classes {
       <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
         <TR><TD BGCOLOR="#e4edf8"><B>Listing</B></TD></TR>
         <TR><TD ALIGN="LEFT">+ title: str<BR ALIGN="LEFT"/>+ kind: Kind<BR ALIGN="LEFT"/>+ status: Status<BR ALIGN="LEFT"/>+ event_date: date</TD></TR>
-        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ can_view(user): bool<BR ALIGN="LEFT"/>+ can_edit(user): bool<BR ALIGN="LEFT"/>+ moderation_targets: tuple</TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ can_view(user): bool<BR ALIGN="LEFT"/>+ can_edit(user): bool<BR ALIGN="LEFT"/>+ moderation_targets: tuple<BR ALIGN="LEFT"/>+ accepts_return_claims: bool</TD></TR>
       </TABLE>>]
     comment [label=<
       <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
@@ -36,10 +36,18 @@ digraph Classes {
         <TR><TD ALIGN="LEFT">+ from_status: Status<BR ALIGN="LEFT"/>+ to_status: Status<BR ALIGN="LEFT"/>+ note: str<BR ALIGN="LEFT"/>+ created_at: datetime</TD></TR>
       </TABLE>>]
 
-    { rank=same; comment; bookmark; action }
-    comment -> bookmark -> action [style=invis, weight=15]
+    claim [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#fff0c1"><B>ReturnClaim</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ proof: str<BR ALIGN="LEFT"/>+ handoff_note: str<BR ALIGN="LEFT"/>+ status: Status<BR ALIGN="LEFT"/>+ created_at: datetime<BR ALIGN="LEFT"/>+ updated_at: datetime</TD></TR>
+      </TABLE>>]
+
+    { rank=same; claim; comment; bookmark; action }
+    claim -> comment -> bookmark -> action [style=invis, weight=15]
     abstract_user -> user [dir=back, arrowtail=empty, weight=20]
     user:s -> listing:n [taillabel="1", headlabel="0..*", label="автор", weight=20]
+    listing:w -> claim:ne [taillabel="1", headlabel="0..*", labelangle=17]
+    user:nw -> claim:n [taillabel="1", headlabel="0..*", labelangle=-35]
     listing:sw -> comment:ne [taillabel="1", headlabel="0..*"]
     listing:s -> bookmark:n [labelangle=-26, labeldistance=1.85, taillabel="1", headlabel="0..*"]
     listing:se -> action:nw [taillabel="1", headlabel="0..*"]

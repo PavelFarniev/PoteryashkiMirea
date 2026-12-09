@@ -1,5 +1,5 @@
 digraph UseCases {
-    graph [bgcolor="transparent", pad=0.16, rankdir=LR, nodesep=0.18, ranksep=0.65, splines=polyline, fontname="Arial"]
+    graph [bgcolor="transparent", pad=0.16, rankdir=LR, nodesep=0.14, ranksep=0.65, splines=polyline, fontname="Arial"]
     node [fontname="Arial", fontsize=12, fontcolor="#202a37", margin="0.12,0.08"]
     edge [color="#546574", arrowsize=0.8, dir=none]
     guest [shape=box, style="rounded,filled", fillcolor="#f2f4f6", color="#9aabc0", label="«actor»\nГость"]
@@ -17,19 +17,22 @@ digraph UseCases {
       node [shape=ellipse, style=filled, color="#9aabc0", fillcolor="#ffffff", width=2.8, height=0.45]
       access [label="Зарегистрироваться\nили войти"]
       browse [label="Искать и просматривать\nобъявления"]
+      match [label="Посмотреть возможные\nсовпадения"]
       submit [label="Подать или изменить\nсвоё объявление"]
       comment [label="Оставить комментарий"]
       bookmark [label="Сохранить в избранное"]
-      complete [label="Отметить вещь\nвозвращённой"]
+      claim [label="Подать заявку на возврат"]
+      decide [label="Рассмотреть заявку\nи подтвердить передачу"]
+      complete [label="Отметить возврат\nиз карточки"]
       review [label="Проверить объявление\nи принять решение"]
       hide [label="Скрыть чужой комментарий"]
       users [label="Управлять пользователями\nи ролями"]
-      { rank=same; access; browse; submit; comment; bookmark; complete; review; hide; users }
-      access -> browse -> submit -> comment -> bookmark -> complete -> review -> hide -> users [style=invis, weight=100]
+      { rank=same; access; browse; match; submit; comment; bookmark; claim; decide; complete; review; hide; users }
+      access -> browse -> match -> submit -> comment -> bookmark -> claim -> decide -> complete -> review -> hide -> users [style=invis, weight=100]
     }
 
-    guest -> {access browse}
-    member -> {browse submit comment bookmark complete}
+    guest -> {access browse match}
+    member -> {browse match submit comment bookmark claim decide complete}
     moderator -> {review hide}
     admin -> users
 }

@@ -29,9 +29,17 @@ digraph ERD {
         <TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK listing_id, actor_id (NULL)<BR ALIGN="LEFT"/>from_status, to_status<BR ALIGN="LEFT"/>note, created_at</TD></TR>
       </TABLE>>]
 
-    { rank=same; comments; bookmarks; actions }
-    comments -> bookmarks -> actions [style=invis, dir=none, weight=15]
+    claims [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9aabc0" BGCOLOR="#ffffff">
+        <TR><TD BGCOLOR="#fff0c1"><B>board_returnclaim</B></TD></TR>
+        <TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK listing_id, applicant_id<BR ALIGN="LEFT"/>proof, handoff_note, status<BR ALIGN="LEFT"/>created_at, updated_at<BR ALIGN="LEFT"/>UQ (listing_id, applicant_id)<BR ALIGN="LEFT"/>UQ listing_id для<BR ALIGN="LEFT"/>  accepted / completed</TD></TR>
+      </TABLE>>]
+
+    { rank=same; claims; comments; bookmarks; actions }
+    claims -> comments -> bookmarks -> actions [style=invis, dir=none, weight=15]
     users:s -> listings:n [taillabel="1", headlabel="0..*", weight=20]
+    listings:w -> claims:ne [taillabel="1", headlabel="0..*", labelangle=17]
+    users:nw -> claims:n [taillabel="1", headlabel="0..*", labelangle=-35]
     listings:sw -> comments:ne [taillabel="1", headlabel="0..*"]
     listings:s -> bookmarks:n [labelangle=-26, labeldistance=1.85, taillabel="1", headlabel="0..*"]
     listings:se -> actions:nw [taillabel="1", headlabel="0..*"]
