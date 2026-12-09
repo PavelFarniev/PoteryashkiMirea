@@ -39,11 +39,11 @@ digraph Classes {
     { rank=same; comment; bookmark; action }
     comment -> bookmark -> action [style=invis, weight=15]
     abstract_user -> user [dir=back, arrowtail=empty, weight=20]
-    user -> listing [taillabel="1", headlabel="0..*", label="автор", weight=20]
-    listing -> comment [taillabel="1", headlabel="0..*"]
-    listing -> bookmark [taillabel="1", headlabel="0..*"]
-    listing -> action [taillabel="1", headlabel="0..*"]
-    user -> comment [taillabel="1", headlabel="0..*"]
-    user -> bookmark [taillabel="1", headlabel="0..*"]
-    user -> action [taillabel="0..1", headlabel="0..*"]
+    user:s -> listing:n [taillabel="1", headlabel="0..*", label="автор", weight=20]
+    listing:sw -> comment:ne [taillabel="1", headlabel="0..*"]
+    listing:s -> bookmark:n [labelangle=-26, labeldistance=1.85, taillabel="1", headlabel="0..*"]
+    listing:se -> action:nw [taillabel="1", headlabel="0..*"]
+    user:w -> comment:n [labelangle=-30, labeldistance=1.75, taillabel="1", headlabel="0..*"]
+    user:se -> bookmark:ne [labelangle=-48, taillabel="1", headlabel="0..*"]
+    user:e -> action:n [labelangle=25, taillabel="0..1", headlabel="0..*"]
 }

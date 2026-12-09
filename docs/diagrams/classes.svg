@@ -11,56 +11,56 @@
 <!-- abstract_user -->
 <g id="node1" class="node">
 <title>abstract_user</title>
-<polygon fill="#ffffff" stroke="none" points="209.2,-501.6 209.2,-576 322.56,-576 322.56,-501.6 209.2,-501.6"/>
-<polygon fill="#edf0f3" stroke="none" points="210.2,-541 210.2,-575 321.56,-575 321.56,-541 210.2,-541"/>
-<text xml:space="preserve" text-anchor="start" x="240.21" y="-560.1" font-family="Arial" font-style="italic" font-size="11.00">«abstract»</text>
-<text xml:space="preserve" text-anchor="start" x="231.34" y="-549.1" font-family="Arial" font-weight="bold" font-size="11.00">AbstractUser</text>
-<text xml:space="preserve" text-anchor="start" x="216.2" y="-524" font-family="Arial" font-size="11.00">+ username: str</text>
-<text xml:space="preserve" text-anchor="start" x="216.2" y="-510.8" font-family="Arial" font-size="11.00">+ is_superuser: bool</text>
-<polygon fill="none" stroke="#9aabc0" points="209.2,-501.6 209.2,-576 322.56,-576 322.56,-501.6 209.2,-501.6"/>
+<polygon fill="#ffffff" stroke="none" points="172.2,-501.6 172.2,-576 285.56,-576 285.56,-501.6 172.2,-501.6"/>
+<polygon fill="#edf0f3" stroke="none" points="173.2,-541 173.2,-575 284.56,-575 284.56,-541 173.2,-541"/>
+<text xml:space="preserve" text-anchor="start" x="203.21" y="-560.1" font-family="Arial" font-style="italic" font-size="11.00">«abstract»</text>
+<text xml:space="preserve" text-anchor="start" x="194.34" y="-549.1" font-family="Arial" font-weight="bold" font-size="11.00">AbstractUser</text>
+<text xml:space="preserve" text-anchor="start" x="179.2" y="-524" font-family="Arial" font-size="11.00">+ username: str</text>
+<text xml:space="preserve" text-anchor="start" x="179.2" y="-510.8" font-family="Arial" font-size="11.00">+ is_superuser: bool</text>
+<polygon fill="none" stroke="#9aabc0" points="172.2,-501.6 172.2,-576 285.56,-576 285.56,-501.6 172.2,-501.6"/>
 </g>
 <!-- user -->
 <g id="node2" class="node">
 <title>user</title>
-<polygon fill="#ffffff" stroke="none" points="204.53,-346.6 204.53,-452.6 327.24,-452.6 327.24,-346.6 204.53,-346.6"/>
-<polygon fill="#e4edf8" stroke="none" points="205.53,-426.4 205.53,-451.6 326.24,-451.6 326.24,-426.4 205.53,-426.4"/>
-<text xml:space="preserve" text-anchor="start" x="253.65" y="-436.7" font-family="Arial" font-weight="bold" font-size="11.00">User</text>
-<text xml:space="preserve" text-anchor="start" x="211.53" y="-409.4" font-family="Arial" font-size="11.00">+ role: Role</text>
-<polyline fill="none" stroke="#9aabc0" points="326.24,-401.2 205.53,-401.2"/>
-<text xml:space="preserve" text-anchor="start" x="212.53" y="-383.2" font-family="Arial" font-size="11.00">+ can_moderate: bool</text>
-<text xml:space="preserve" text-anchor="start" x="212.53" y="-370" font-family="Arial" font-size="11.00">+ role_label: str</text>
-<text xml:space="preserve" text-anchor="start" x="218.04" y="-356.8" font-family="Arial" font-size="11.00">+ display_name: str</text>
-<polygon fill="none" stroke="#9aabc0" points="204.53,-346.6 204.53,-452.6 327.24,-452.6 327.24,-346.6 204.53,-346.6"/>
+<polygon fill="#ffffff" stroke="none" points="167.53,-346.6 167.53,-452.6 290.24,-452.6 290.24,-346.6 167.53,-346.6"/>
+<polygon fill="#e4edf8" stroke="none" points="168.53,-426.4 168.53,-451.6 289.24,-451.6 289.24,-426.4 168.53,-426.4"/>
+<text xml:space="preserve" text-anchor="start" x="216.65" y="-436.7" font-family="Arial" font-weight="bold" font-size="11.00">User</text>
+<text xml:space="preserve" text-anchor="start" x="174.53" y="-409.4" font-family="Arial" font-size="11.00">+ role: Role</text>
+<polyline fill="none" stroke="#9aabc0" points="289.24,-401.2 168.53,-401.2"/>
+<text xml:space="preserve" text-anchor="start" x="175.53" y="-383.2" font-family="Arial" font-size="11.00">+ can_moderate: bool</text>
+<text xml:space="preserve" text-anchor="start" x="175.53" y="-370" font-family="Arial" font-size="11.00">+ role_label: str</text>
+<text xml:space="preserve" text-anchor="start" x="181.04" y="-356.8" font-family="Arial" font-size="11.00">+ display_name: str</text>
+<polygon fill="none" stroke="#9aabc0" points="167.53,-346.6 167.53,-452.6 290.24,-452.6 290.24,-346.6 167.53,-346.6"/>
 </g>
 <!-- abstract_user&#45;&gt;user -->
 <g id="edge3" class="edge">
 <title>abstract_user&#45;&gt;user</title>
-<path fill="none" stroke="#566271" d="M265.88,-490.37C265.88,-478.12 265.88,-464.87 265.88,-452.4"/>
-<polygon fill="none" stroke="#566271" points="262.38,-490.24 265.88,-500.24 269.38,-490.24 262.38,-490.24"/>
+<path fill="none" stroke="#566271" d="M228.88,-490.37C228.88,-478.12 228.88,-464.87 228.88,-452.4"/>
+<polygon fill="none" stroke="#566271" points="225.38,-490.24 228.88,-500.24 232.38,-490.24 225.38,-490.24"/>
 </g>
 <!-- listing -->
 <g id="node3" class="node">
 <title>listing</title>
-<polygon fill="#ffffff" stroke="none" points="190.77,-141 190.77,-286.6 340.99,-286.6 340.99,-141 190.77,-141"/>
-<polygon fill="#e4edf8" stroke="none" points="191.77,-260.4 191.77,-285.6 339.99,-285.6 339.99,-260.4 191.77,-260.4"/>
-<text xml:space="preserve" text-anchor="start" x="247.86" y="-270.7" font-family="Arial" font-weight="bold" font-size="11.00">Listing</text>
-<text xml:space="preserve" text-anchor="start" x="197.77" y="-243.4" font-family="Arial" font-size="11.00">+ title: str</text>
-<text xml:space="preserve" text-anchor="start" x="197.77" y="-230.2" font-family="Arial" font-size="11.00">+ kind: Kind</text>
-<text xml:space="preserve" text-anchor="start" x="197.77" y="-217" font-family="Arial" font-size="11.00">+ status: Status</text>
-<text xml:space="preserve" text-anchor="start" x="197.77" y="-203.8" font-family="Arial" font-size="11.00">+ event_date: date</text>
-<polyline fill="none" stroke="#9aabc0" points="339.99,-195.6 191.77,-195.6"/>
-<text xml:space="preserve" text-anchor="start" x="198.77" y="-177.6" font-family="Arial" font-size="11.00">+ can_view(user): bool</text>
-<text xml:space="preserve" text-anchor="start" x="198.77" y="-164.4" font-family="Arial" font-size="11.00">+ can_edit(user): bool</text>
-<text xml:space="preserve" text-anchor="start" x="198.77" y="-151.2" font-family="Arial" font-size="11.00">+ moderation_targets: tuple</text>
-<polygon fill="none" stroke="#9aabc0" points="190.77,-141 190.77,-286.6 340.99,-286.6 340.99,-141 190.77,-141"/>
+<polygon fill="#ffffff" stroke="none" points="153.77,-141 153.77,-286.6 303.99,-286.6 303.99,-141 153.77,-141"/>
+<polygon fill="#e4edf8" stroke="none" points="154.77,-260.4 154.77,-285.6 302.99,-285.6 302.99,-260.4 154.77,-260.4"/>
+<text xml:space="preserve" text-anchor="start" x="210.86" y="-270.7" font-family="Arial" font-weight="bold" font-size="11.00">Listing</text>
+<text xml:space="preserve" text-anchor="start" x="160.77" y="-243.4" font-family="Arial" font-size="11.00">+ title: str</text>
+<text xml:space="preserve" text-anchor="start" x="160.77" y="-230.2" font-family="Arial" font-size="11.00">+ kind: Kind</text>
+<text xml:space="preserve" text-anchor="start" x="160.77" y="-217" font-family="Arial" font-size="11.00">+ status: Status</text>
+<text xml:space="preserve" text-anchor="start" x="160.77" y="-203.8" font-family="Arial" font-size="11.00">+ event_date: date</text>
+<polyline fill="none" stroke="#9aabc0" points="302.99,-195.6 154.77,-195.6"/>
+<text xml:space="preserve" text-anchor="start" x="161.77" y="-177.6" font-family="Arial" font-size="11.00">+ can_view(user): bool</text>
+<text xml:space="preserve" text-anchor="start" x="161.77" y="-164.4" font-family="Arial" font-size="11.00">+ can_edit(user): bool</text>
+<text xml:space="preserve" text-anchor="start" x="161.77" y="-151.2" font-family="Arial" font-size="11.00">+ moderation_targets: tuple</text>
+<polygon fill="none" stroke="#9aabc0" points="153.77,-141 153.77,-286.6 303.99,-286.6 303.99,-141 153.77,-141"/>
 </g>
 <!-- user&#45;&gt;listing -->
 <g id="edge4" class="edge">
-<title>user&#45;&gt;listing</title>
-<path fill="none" stroke="#566271" d="M265.88,-346.91C265.88,-328.12 265.88,-306.53 265.88,-286.33"/>
-<text xml:space="preserve" text-anchor="middle" x="279.77" y="-313.6" font-family="Arial" font-size="10.00" fill="#374453">автор</text>
-<text xml:space="preserve" text-anchor="middle" x="272.43" y="-297.37" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="259.33" y="-329.86" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>user:s&#45;&gt;listing:n</title>
+<path fill="none" stroke="#566271" d="M228.88,-346.6C228.88,-346.6 228.88,-286.6 228.88,-286.6"/>
+<text xml:space="preserve" text-anchor="middle" x="242.77" y="-313.6" font-family="Arial" font-size="10.00" fill="#374453">автор</text>
+<text xml:space="preserve" text-anchor="middle" x="235.43" y="-297.65" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="222.33" y="-329.55" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- comment -->
 <g id="node4" class="node">
@@ -75,10 +75,10 @@
 </g>
 <!-- user&#45;&gt;comment -->
 <g id="edge8" class="edge">
-<title>user&#45;&gt;comment</title>
-<path fill="none" stroke="#566271" d="M212.56,-346.65C198.85,-333.29 187.88,-322.6 187.88,-322.6 187.88,-322.6 168.88,-286.6 168.88,-286.6 168.88,-286.6 109.16,-152.88 78.95,-85.23"/>
-<text xml:space="preserve" text-anchor="middle" x="90.66" y="-92.39" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="197.93" y="-338.54" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>user:w&#45;&gt;comment:n</title>
+<path fill="none" stroke="#566271" d="M166.58,-399.6C166.58,-399.6 61.88,-86.22 61.88,-86.22"/>
+<text xml:space="preserve" text-anchor="middle" x="74.98" y="-94.82" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="153.48" y="-385" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- bookmark -->
 <g id="node5" class="node">
@@ -91,10 +91,10 @@
 </g>
 <!-- user&#45;&gt;bookmark -->
 <g id="edge9" class="edge">
-<title>user&#45;&gt;bookmark</title>
-<path fill="none" stroke="#566271" d="M224.31,-346.86C200.73,-317.52 175.88,-286.6 175.88,-286.6 175.88,-286.6 175.88,-141 175.88,-141 175.88,-141 205.95,-100.03 226.39,-72.19"/>
-<text xml:space="preserve" text-anchor="middle" x="223.36" y="-84.39" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="210.4" y="-337.01" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>user:se&#45;&gt;bookmark:ne</title>
+<path fill="none" stroke="#566271" d="M281.83,-346.6C281.83,-346.6 318.88,-286.6 318.88,-286.6 318.88,-286.6 318.88,-141 318.88,-141 318.88,-141 270.9,-73.02 270.9,-73.02"/>
+<text xml:space="preserve" text-anchor="middle" x="286.3" y="-71.85" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="277.48" y="-328.72" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- action -->
 <g id="node6" class="node">
@@ -110,31 +110,31 @@
 </g>
 <!-- user&#45;&gt;action -->
 <g id="edge10" class="edge">
-<title>user&#45;&gt;action</title>
-<path fill="none" stroke="#566271" d="M307.46,-346.86C331.04,-317.52 355.88,-286.6 355.88,-286.6 355.88,-286.6 393.58,-161.13 414.42,-91.79"/>
-<text xml:space="preserve" text-anchor="middle" x="416.65" y="-104.12" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="311.15" y="-328.81" font-family="Arial" font-size="10.00" fill="#374453">0..1</text>
+<title>user:e&#45;&gt;action:n</title>
+<path fill="none" stroke="#566271" d="M291.18,-399.6C291.18,-399.6 341.88,-286.6 341.88,-286.6 341.88,-286.6 427.88,-92 427.88,-92"/>
+<text xml:space="preserve" text-anchor="middle" x="416.21" y="-99.2" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="302.91" y="-386.46" font-family="Arial" font-size="10.00" fill="#374453">0..1</text>
 </g>
 <!-- listing&#45;&gt;comment -->
 <g id="edge5" class="edge">
-<title>listing&#45;&gt;comment</title>
-<path fill="none" stroke="#566271" d="M190.79,-151.77C163.41,-129.52 133.24,-105 108.98,-85.28"/>
-<text xml:space="preserve" text-anchor="middle" x="124.02" y="-86.06" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="175.76" y="-144.99" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>listing:sw&#45;&gt;comment:ne</title>
+<path fill="none" stroke="#566271" d="M156.15,-141C156.15,-141 101.1,-86.22 101.1,-86.22"/>
+<text xml:space="preserve" text-anchor="middle" x="115.68" y="-88.49" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="141.57" y="-132.73" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- listing&#45;&gt;bookmark -->
 <g id="edge6" class="edge">
-<title>listing&#45;&gt;bookmark</title>
-<path fill="none" stroke="#566271" d="M256.79,-141.04C253.67,-116.36 250.37,-90.34 248.04,-71.94"/>
-<text xml:space="preserve" text-anchor="middle" x="256.3" y="-82.05" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="248.53" y="-124.93" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>listing:s&#45;&gt;bookmark:n</title>
+<path fill="none" stroke="#566271" d="M228.88,-141C228.88,-141 244.88,-73.02 244.88,-73.02"/>
+<text xml:space="preserve" text-anchor="middle" x="248.97" y="-88.07" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="224.8" y="-119.96" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- listing&#45;&gt;action -->
 <g id="edge7" class="edge">
-<title>listing&#45;&gt;action</title>
-<path fill="none" stroke="#566271" d="M336,-141.04C352.41,-124.24 369.44,-106.81 384.31,-91.59"/>
-<text xml:space="preserve" text-anchor="middle" x="379.18" y="-103.22" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="341.13" y="-123.42" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>listing:se&#45;&gt;action:nw</title>
+<path fill="none" stroke="#566271" d="M301.61,-141C301.61,-141 381.9,-92 381.9,-92"/>
+<text xml:space="preserve" text-anchor="middle" x="373.33" y="-101.91" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="310.19" y="-125.09" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- comment&#45;&gt;bookmark -->
 <!-- bookmark&#45;&gt;action -->

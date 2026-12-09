@@ -31,11 +31,11 @@ digraph ERD {
 
     { rank=same; comments; bookmarks; actions }
     comments -> bookmarks -> actions [style=invis, dir=none, weight=15]
-    users -> listings [taillabel="1", headlabel="0..*", weight=20]
-    listings -> comments [taillabel="1", headlabel="0..*"]
-    listings -> bookmarks [taillabel="1", headlabel="0..*"]
-    listings -> actions [taillabel="1", headlabel="0..*"]
-    users -> comments [taillabel="1", headlabel="0..*"]
-    users -> bookmarks [taillabel="1", headlabel="0..*"]
-    users -> actions [taillabel="0..1", headlabel="0..*"]
+    users:s -> listings:n [taillabel="1", headlabel="0..*", weight=20]
+    listings:sw -> comments:ne [taillabel="1", headlabel="0..*"]
+    listings:s -> bookmarks:n [labelangle=-26, labeldistance=1.85, taillabel="1", headlabel="0..*"]
+    listings:se -> actions:nw [taillabel="1", headlabel="0..*"]
+    users:w -> comments:n [labelangle=-30, labeldistance=1.75, taillabel="1", headlabel="0..*"]
+    users:se -> bookmarks:ne [labelangle=-48, taillabel="1", headlabel="0..*"]
+    users:e -> actions:n [labelangle=25, taillabel="0..1", headlabel="0..*"]
 }

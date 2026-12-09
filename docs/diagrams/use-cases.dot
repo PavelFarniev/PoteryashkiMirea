@@ -8,7 +8,7 @@ digraph UseCases {
     admin [shape=box, style="rounded,filled", fillcolor="#f2f4f6", color="#9aabc0", label="«actor»\nАдминистратор"]
     { rank=same; guest; member; moderator; admin }
     guest -> member [style=invis, weight=50]
-    admin -> moderator -> member [dir=forward, arrowhead=empty, constraint=false, weight=50, color="#344d64"]
+    admin:w -> moderator:w -> member:w [dir=forward, arrowhead=empty, constraint=false, weight=50, color="#344d64"]
     moderator -> admin [style=invis, weight=50]
     member -> moderator [style=invis, weight=50]
 

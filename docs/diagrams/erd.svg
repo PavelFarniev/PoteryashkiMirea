@@ -35,10 +35,10 @@
 </g>
 <!-- users&#45;&gt;listings -->
 <g id="edge3" class="edge">
-<title>users&#45;&gt;listings</title>
-<path fill="none" stroke="#566271" d="M217.58,-309.59C217.58,-293.02 217.58,-274.24 217.58,-257.14"/>
-<text xml:space="preserve" text-anchor="middle" x="223.92" y="-267.74" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="211.24" y="-292.99" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>users:s&#45;&gt;listings:n</title>
+<path fill="none" stroke="#566271" d="M217.58,-309.2C217.58,-309.2 217.58,-257.2 217.58,-257.2"/>
+<text xml:space="preserve" text-anchor="middle" x="223.92" y="-267.79" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="211.24" y="-292.61" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- comments -->
 <g id="node3" class="node">
@@ -53,10 +53,10 @@
 </g>
 <!-- users&#45;&gt;comments -->
 <g id="edge7" class="edge">
-<title>users&#45;&gt;comments</title>
-<path fill="none" stroke="#566271" d="M162.16,-309.31C131.92,-283.72 100.58,-257.2 100.58,-257.2 100.58,-257.2 87.66,-149.64 80.4,-89.14"/>
-<text xml:space="preserve" text-anchor="middle" x="88.31" y="-98.88" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="147.69" y="-302.37" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>users:w&#45;&gt;comments:n</title>
+<path fill="none" stroke="#566271" d="M120.02,-357.2C120.02,-357.2 100.58,-257.2 100.58,-257.2 100.58,-257.2 75.58,-90.08 75.58,-90.08"/>
+<text xml:space="preserve" text-anchor="middle" x="86.47" y="-100.78" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="108.54" y="-340.99" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- bookmarks -->
 <g id="node4" class="node">
@@ -72,10 +72,10 @@
 </g>
 <!-- users&#45;&gt;bookmarks -->
 <g id="edge8" class="edge">
-<title>users&#45;&gt;bookmarks</title>
-<path fill="none" stroke="#566271" d="M272.99,-309.31C303.23,-283.72 334.58,-257.2 334.58,-257.2 334.58,-257.2 334.58,-148 334.58,-148 334.58,-148 309.93,-121.48 286.15,-95.89"/>
-<text xml:space="preserve" text-anchor="middle" x="300.05" y="-98.53" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="279.28" y="-292.69" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>users:se&#45;&gt;bookmarks:ne</title>
+<path fill="none" stroke="#566271" d="M265.37,-309.2C265.37,-309.2 334.58,-257.2 334.58,-257.2 334.58,-257.2 334.58,-148 334.58,-148 334.58,-148 290.38,-96 290.38,-96"/>
+<text xml:space="preserve" text-anchor="middle" x="305.37" y="-93.43" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="266.7" y="-291.26" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- actions -->
 <g id="node5" class="node">
@@ -91,31 +91,31 @@
 </g>
 <!-- users&#45;&gt;actions -->
 <g id="edge9" class="edge">
-<title>users&#45;&gt;actions</title>
-<path fill="none" stroke="#566271" d="M282.47,-309.31C317.88,-283.72 354.58,-257.2 354.58,-257.2 354.58,-257.2 382.86,-157.39 400.26,-95.98"/>
-<text xml:space="preserve" text-anchor="middle" x="402.65" y="-107.79" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="289.77" y="-293.21" font-family="Arial" font-size="10.00" fill="#374453">0..1</text>
+<title>users:e&#45;&gt;actions:n</title>
+<path fill="none" stroke="#566271" d="M315.13,-357.2C315.13,-357.2 354.58,-257.2 354.58,-257.2 354.58,-257.2 413.58,-96 413.58,-96"/>
+<text xml:space="preserve" text-anchor="middle" x="402.95" y="-103.59" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="326.02" y="-343.88" font-family="Arial" font-size="10.00" fill="#374453">0..1</text>
 </g>
 <!-- listings&#45;&gt;comments -->
 <g id="edge4" class="edge">
-<title>listings&#45;&gt;comments</title>
-<path fill="none" stroke="#566271" d="M167.91,-148.23C149.84,-128.8 129.73,-107.19 112.9,-89.11"/>
-<text xml:space="preserve" text-anchor="middle" x="126.8" y="-91.75" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="154.01" y="-139.59" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>listings:sw&#45;&gt;comments:ne</title>
+<path fill="none" stroke="#566271" d="M163.35,-148C163.35,-148 116.66,-90.08 116.66,-90.08"/>
+<text xml:space="preserve" text-anchor="middle" x="130.13" y="-93.69" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="149.88" y="-138.39" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- listings&#45;&gt;bookmarks -->
 <g id="edge5" class="edge">
-<title>listings&#45;&gt;bookmarks</title>
-<path fill="none" stroke="#566271" d="M226.32,-148.23C229.11,-131.21 232.17,-112.51 234.88,-95.98"/>
-<text xml:space="preserve" text-anchor="middle" x="238.94" y="-107.43" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="222.26" y="-130.79" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>listings:s&#45;&gt;bookmarks:n</title>
+<path fill="none" stroke="#566271" d="M217.58,-148C217.58,-148 242.58,-96 242.58,-96"/>
+<text xml:space="preserve" text-anchor="middle" x="242.68" y="-111.5" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="217.47" y="-126.5" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- listings&#45;&gt;actions -->
 <g id="edge6" class="edge">
-<title>listings&#45;&gt;actions</title>
-<path fill="none" stroke="#566271" d="M286.4,-148.01C308.24,-131.01 332.21,-112.35 353.39,-95.86"/>
-<text xml:space="preserve" text-anchor="middle" x="346.56" y="-106.21" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="293.24" y="-131.66" font-family="Arial" font-size="10.00" fill="#374453">1</text>
+<title>listings:se&#45;&gt;actions:nw</title>
+<path fill="none" stroke="#566271" d="M271.8,-148C271.8,-148 365.77,-96 365.77,-96"/>
+<text xml:space="preserve" text-anchor="middle" x="356.94" y="-105.13" font-family="Arial" font-size="10.00" fill="#374453">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="280.63" y="-132.87" font-family="Arial" font-size="10.00" fill="#374453">1</text>
 </g>
 <!-- comments&#45;&gt;bookmarks -->
 <!-- bookmarks&#45;&gt;actions -->
