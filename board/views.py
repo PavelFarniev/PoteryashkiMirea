@@ -8,7 +8,6 @@ from django.db.models import Exists, OuterRef
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
@@ -16,7 +15,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from .forms import CommentForm, FilterForm, ListingForm, ModerationForm, SignUpForm
 from .matching import MATCH_WINDOW_DAYS, find_matches
 from .models import Bookmark, Comment, Listing
-from .services import moderate, save_listing
+from .services import complete_listing, moderate, save_listing
 
 
 def with_bookmarks(listings, user):
@@ -71,6 +70,9 @@ def get_visible_listing(request, pk):
 
 def detail_page(request, listing, comment_form=None, status=200):
     own = request.user.is_authenticated and request.user.pk == listing.author_id
+    has_claim = listing.accepts_return_claims and request.user.is_authenticated and not own and (
+        listing.return_claims.filter(applicant=request.user).exists()
+    )
     return render(request, "board/detail.html", {
         "listing": listing,
         "possible_matches": find_matches(listing, with_bookmarks(Listing.objects.all(), request.user)),
@@ -78,6 +80,8 @@ def detail_page(request, listing, comment_form=None, status=200):
         "comments": listing.comments.filter(is_hidden=False).select_related("author"),
         "comment_form": comment_form if comment_form is not None else CommentForm(),
         "can_edit": listing.can_edit(request.user),
+        "is_listing_owner": own,
+        "has_return_claim": has_claim,
         "can_complete": own and listing.status == Listing.Status.PUBLISHED,
         "can_bookmark": listing.status in Listing.PUBLIC_STATUSES,
         "decision": listing.moderation_actions.first() if listing.status == Listing.Status.REJECTED else None,
@@ -139,12 +143,10 @@ def listing_edit(request, pk):
 
 @login_required
 @require_POST
+@transaction.atomic
 def listing_complete(request, pk):
-    updated = Listing.objects.filter(pk=pk, author=request.user, status=Listing.Status.PUBLISHED).update(
-        status=Listing.Status.RETURNED, updated_at=timezone.now(),
-    )
-    if not updated:
-        raise Http404
+    listing = get_object_or_404(Listing, pk=pk, author=request.user, status=Listing.Status.PUBLISHED)
+    complete_listing(listing)
     messages.success(request, "Объявление отмечено как возвращённое.")
     return redirect("listing-detail", pk=pk)
 

@@ -7,7 +7,7 @@ from django.db import models
 from django.utils import timezone
 from PIL import Image, ImageOps
 
-from .models import Comment, Listing, User
+from .models import Comment, Listing, ReturnClaim, User
 
 
 class SignUpForm(UserCreationForm):
@@ -46,6 +46,12 @@ class ListingForm(forms.ModelForm):
             "title": forms.TextInput(attrs={"placeholder": "Например, ключи с чёрным брелоком"}),
             "location": forms.TextInput(attrs={"placeholder": "Например, гардероб на первом этаже"}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk and self.instance.kind == Listing.Kind.FOUND and self.instance.return_claims.exists():
+            self.fields["kind"].disabled = True
+            self.fields["kind"].help_text = "Тип закреплён после первой заявки на возврат."
 
     def clean_event_date(self):
         event_date = self.cleaned_data["event_date"]
@@ -121,3 +127,22 @@ class ModerationForm(forms.Form):
         if cleaned.get("target") == Listing.Status.REJECTED and not cleaned.get("note"):
             self.add_error("note", "Укажите причину отклонения.")
         return cleaned
+
+
+class ReturnClaimForm(forms.ModelForm):
+    class Meta:
+        model = ReturnClaim
+        fields = ("proof",)
+        widgets = {
+            "proof": forms.Textarea(attrs={"rows": 5, "placeholder": "Например, какая надпись есть на обратной стороне?"}),
+        }
+
+
+
+class ReturnClaimDecisionForm(forms.Form):
+    target = forms.ChoiceField(choices=(
+        (ReturnClaim.Status.ACCEPTED, "Принять"),
+        (ReturnClaim.Status.DECLINED, "Отклонить"),
+        (ReturnClaim.Status.COMPLETED, "Подтвердить передачу"),
+    ))
+    handoff_note = forms.CharField(required=False, max_length=300)

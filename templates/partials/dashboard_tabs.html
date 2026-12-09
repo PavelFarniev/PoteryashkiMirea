@@ -1,0 +1,5 @@
+<nav class="tabs dashboard-tabs" aria-label="Разделы личного кабинета">
+  <a href="{% url 'dashboard' %}" {% if active_tab == 'listings' %}aria-current="page"{% endif %}>Мои объявления</a>
+  <a href="{% url 'dashboard' %}?tab=saved" {% if active_tab == 'saved' %}aria-current="page"{% endif %}>Избранное</a>
+  <a href="{% url 'claim-list' %}" {% if active_tab == 'claims' %}aria-current="page"{% endif %}>Заявки на возврат</a>
+</nav>

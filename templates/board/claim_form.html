@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Заявка на возврат — Потеряшки МИРЭА{% endblock %}
+{% block content %}
+<div class="shell narrow page">
+  <p class="breadcrumb"><a href="{% url 'listing-detail' listing.pk %}">Объявление</a> / Заявка на возврат</p>
+  <h1>Это моя вещь</h1>
+  <p class="page-intro">Оставьте заявку на находку «{{ listing.title }}». Опишите примету, которую сможет проверить автор объявления.</p>
+  <form class="surface claim-form form-stack" method="post">
+    {% csrf_token %}
+    <p class="claim-privacy">
+      {% include 'partials/icon.html' with name='lock' %}
+      <span>Примета видна только вам и автору объявления.</span>
+    </p>
+    {{ form.non_field_errors }}
+    {% include 'partials/field.html' with field=form.proof %}
+    <div class="form-actions">
+      <button class="btn btn-dark" type="submit">Отправить заявку</button>
+      <a class="text-link" href="{% url 'listing-detail' listing.pk %}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

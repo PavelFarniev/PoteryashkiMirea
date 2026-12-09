@@ -1,0 +1,23 @@
+<form method="post" class="claim-decision form-stack" action="{% url 'claim-decision' claim.pk %}">
+  {% csrf_token %}
+  {% if claim.status == 'accepted' %}
+    <p class="muted">Подтвердите передачу, когда вещь вернётся к владельцу.</p>
+    <div class="form-actions">
+      <button class="btn btn-dark" type="submit" name="target" value="completed">{% include 'partials/icon.html' with name='check' %} Вещь передана</button>
+      <button class="btn btn-outline" type="submit" name="target" value="declined">Отменить принятие</button>
+    </div>
+  {% else %}
+    {% if not claim.has_accepted_claim %}
+      <div class="field">
+        <label for="handoff-{{ claim.pk }}">Как забрать вещь <span class="muted">(необязательно)</span></label>
+        <textarea id="handoff-{{ claim.pk }}" name="handoff_note" rows="2" maxlength="300" placeholder="Например, обратиться к дежурному у гардероба"></textarea>
+      </div>
+    {% endif %}
+    <div class="form-actions">
+      {% if not claim.has_accepted_claim %}
+        <button class="btn btn-dark" type="submit" name="target" value="accepted">Принять заявку</button>
+      {% endif %}
+      <button class="btn btn-outline" type="submit" name="target" value="declined">Отклонить</button>
+    </div>
+  {% endif %}
+</form>
