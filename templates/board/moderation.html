@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Модерация — Потеряшки МИРЭА{% endblock %}
+{% block content %}
+<div class="shell page">
+  <p class="breadcrumb"><a href="{% url 'dashboard' %}">Кабинет</a> / Модерация</p>
+  <h1>Модерация объявлений</h1>
+  <p class="page-intro">Проверьте описание перед публикацией и укажите причину, если объявление нужно отклонить.</p>
+  <nav class="tabs dashboard-tabs" aria-label="Статусы">
+    {% for value, label in statuses %}<a href="{% url 'moderation' %}?status={{ value }}" {% if status == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  <div class="moderation-list">
+    {% for listing in page_obj %}
+      <article class="surface moderation-item">
+        <div>
+          <span class="badge {{ listing.kind }}">{{ listing.get_kind_display }}</span>
+          <h2><a class="text-link" href="{% url 'listing-detail' listing.pk %}">{{ listing.title }}</a></h2>
+          <p class="muted">{{ listing.author.display_name }} · {{ listing.get_campus_display }} · {{ listing.created_at|date:'j E' }}</p>
+          <p>{{ listing.description|truncatechars:240 }}</p>
+        </div>
+        {% with targets=listing.moderation_targets %}
+          {% if targets %}
+            <form method="post" class="form-stack" action="{% url 'moderation-change' listing.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="page" value="{{ page_obj.number }}">
+              {% if 'rejected' in targets %}
+                <label for="note-{{ listing.pk }}">Причина отклонения</label>
+                <textarea id="note-{{ listing.pk }}" name="note" rows="2" maxlength="300">{% if invalid_listing.pk == listing.pk %}{{ moderation_form.note.value|default_if_none:'' }}{% endif %}</textarea>
+              {% endif %}
+              {% if invalid_listing.pk == listing.pk %}{{ moderation_form.errors }}{% endif %}
+              <div class="form-actions">
+                {% for target in targets %}
+                  <button class="btn btn-small {% if target == 'published' or target == 'returned' %}btn-dark{% else %}btn-outline{% endif %}" type="submit" name="target" value="{{ target }}">
+                    {% if target == 'published' %}{% if status == 'hidden' %}Восстановить{% else %}Опубликовать{% endif %}{% elif target == 'returned' %}Восстановить{% elif target == 'rejected' %}Отклонить{% else %}Скрыть{% endif %}
+                  </button>
+                {% endfor %}
+              </div>
+            </form>
+          {% endif %}
+        {% endwith %}
+      </article>
+    {% empty %}<div class="empty-panel"><h2>В этом разделе пока нет объявлений</h2></div>{% endfor %}
+  </div>
+  {% include 'partials/pagination.html' %}
+</div>
+{% endblock %}
