@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{% if listing %}Редактирование{% else %}Новое объявление{% endif %} — Потеряшки МИРЭА{% endblock %}
+{% block content %}
+<div class="shell narrow page">
+  <p class="breadcrumb">{% if listing %}<a href="{% url 'listing-detail' listing.pk %}">Объявление</a>{% else %}<a href="{% url 'catalog' %}#listings">Объявления</a>{% endif %} / {% if listing %}Редактирование{% else %}Новое объявление{% endif %}</p>
+  <h1>{% if listing %}Редактировать объявление{% else %}Новое объявление{% endif %}</h1>
+  <p class="page-intro">Укажите приметы вещи, место и дату. Объявление появится на доске после проверки.</p>
+  <form class="surface form-grid" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% include 'partials/field.html' with field=form.kind %}
+    {% include 'partials/field.html' with field=form.category %}
+    {% include 'partials/field.html' with field=form.title wide=True %}
+    {% include 'partials/field.html' with field=form.description wide=True %}
+    {% include 'partials/field.html' with field=form.campus %}
+    {% include 'partials/field.html' with field=form.event_date %}
+    {% include 'partials/field.html' with field=form.location wide=True %}
+    {% include 'partials/field.html' with field=form.photo wide=True %}
+    <div class="field-wide form-actions">
+      <button class="btn btn-dark" type="submit">Отправить на проверку</button>
+      {% if listing %}<a class="text-link" href="{% url 'listing-detail' listing.pk %}">Отмена</a>
+      {% else %}<a class="text-link" href="{% url 'catalog' %}#listings">Отмена</a>{% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}
