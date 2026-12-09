@@ -1,6 +1,6 @@
 <article class="listing-card">
   <div class="card-media">
-    {% if listing.photo %}<img src="{{ listing.photo.url }}" alt="" width="508" height="508" loading="lazy">
+    {% if listing.photo %}<img src="{% url 'listing-photo' listing.pk %}" alt="" width="508" height="508" loading="lazy">
     {% else %}<div class="card-placeholder {{ listing.kind }}">{% include 'partials/icon.html' with name='box' %}</div>{% endif %}
     <span class="badge {{ listing.kind }}"><span></span>{{ listing.get_kind_display }}</span>
     {% if listing.status == 'published' or listing.status == 'returned' %}

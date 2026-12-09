@@ -37,6 +37,7 @@ class ReadOnlyAdmin(admin.ModelAdmin):
 
 @admin.register(Listing)
 class ListingAdmin(ReadOnlyAdmin):
+    exclude = ("photo",)
     list_display = ("title", "status", "kind", "author", "created_at")
     list_filter = ("status", "kind", "campus")
     search_fields = ("title", "author__username")

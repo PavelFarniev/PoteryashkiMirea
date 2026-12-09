@@ -11,6 +11,7 @@ urlpatterns = [
     path("accounts/signup/", views.signup, name="signup"),
     path("listings/new/", views.listing_create, name="listing-create"),
     path("listings/<int:pk>/", views.listing_detail, name="listing-detail"),
+    path("listings/<int:pk>/photo/", views.listing_photo, name="listing-photo"),
     path("listings/<int:pk>/edit/", views.listing_edit, name="listing-edit"),
     path("listings/<int:pk>/complete/", views.listing_complete, name="listing-complete"),
     path("listings/<int:pk>/comment/", views.comment_create, name="comment-create"),

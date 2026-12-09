@@ -5,11 +5,13 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Exists, OuterRef
-from django.http import Http404
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from .forms import CommentForm, FilterForm, ListingForm, ModerationForm, SignUpForm
 from .models import Bookmark, Comment, Listing
@@ -83,6 +85,20 @@ def listing_detail(request, pk):
     return detail_page(request, get_visible_listing(request, pk))
 
 
+
+@require_safe
+@never_cache
+def listing_photo(request, pk):
+    listing = get_visible_listing(request, pk)
+    if not listing.photo:
+        raise Http404
+    try:
+        photo = listing.photo.open("rb")
+    except FileNotFoundError as error:
+        raise Http404 from error
+    return FileResponse(photo, content_type="image/webp")
+
+
 @login_required
 @require_http_methods(["GET", "POST"])
 def listing_create(request):
@@ -122,7 +138,7 @@ def listing_edit(request, pk):
 @require_POST
 def listing_complete(request, pk):
     updated = Listing.objects.filter(pk=pk, author=request.user, status=Listing.Status.PUBLISHED).update(
-        status=Listing.Status.RETURNED,
+        status=Listing.Status.RETURNED, updated_at=timezone.now(),
     )
     if not updated:
         raise Http404

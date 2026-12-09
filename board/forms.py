@@ -26,11 +26,15 @@ class UploadField(forms.ImageField):
         return super().to_python(data)
 
 
+class ListingPhotoInput(forms.ClearableFileInput):
+    template_name = "board/widgets/photo_input.html"
+
+
 class ListingForm(forms.ModelForm):
     photo = UploadField(
         label="Фотография", required=False,
         help_text="JPG, PNG или WebP, до 5 МБ.",
-        widget=forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}),
+        widget=ListingPhotoInput(attrs={"accept": "image/jpeg,image/png,image/webp"}),
     )
 
     class Meta:

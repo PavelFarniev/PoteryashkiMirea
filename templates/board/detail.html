@@ -5,7 +5,7 @@
   <p class="breadcrumb"><a href="{% url 'catalog' %}#listings">Объявления</a> / {{ listing.title }}</p>
   <article class="surface detail-layout">
     <div class="detail-image">
-      {% if listing.photo %}<img src="{{ listing.photo.url }}" alt="{{ listing.title }}">
+      {% if listing.photo %}<img src="{% url 'listing-photo' listing.pk %}" alt="{{ listing.title }}">
       {% else %}<div class="card-placeholder {{ listing.kind }}">{% include 'partials/icon.html' with name='box' %}</div>{% endif %}
     </div>
     <div class="detail-copy">
