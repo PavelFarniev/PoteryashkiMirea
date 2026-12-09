@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{{ listing.title }} — Потеряшки МИРЭА{% endblock %}
+{% block content %}
+<div class="shell page detail-page">
+  <p class="breadcrumb"><a href="{% url 'catalog' %}#listings">Объявления</a> / {{ listing.title }}</p>
+  <article class="surface detail-layout">
+    <div class="detail-image">
+      {% if listing.photo %}<img src="{{ listing.photo.url }}" alt="{{ listing.title }}">
+      {% else %}<div class="card-placeholder {{ listing.kind }}">{% include 'partials/icon.html' with name='box' %}</div>{% endif %}
+    </div>
+    <div class="detail-copy">
+      <div class="detail-badges">
+        <span class="badge {{ listing.kind }}"><span></span>{{ listing.get_kind_display }}</span>
+        {% if listing.status != 'published' %}<span class="badge status-{{ listing.status }}">{{ listing.get_status_display }}</span>{% endif %}
+      </div>
+      <h1>{{ listing.title }}</h1>
+      <p class="detail-category">{{ listing.get_category_display }}</p>
+      <dl class="detail-meta">
+        <div><dt>{% include 'partials/icon.html' with name='pin' %} Место</dt><dd>{{ listing.get_campus_display }}{% if listing.location %} · {{ listing.location }}{% endif %}</dd></div>
+        <div><dt>{% include 'partials/icon.html' with name='calendar' %} Дата</dt><dd>{{ listing.event_date|date:'j E Y' }}</dd></div>
+        <div><dt>Автор</dt><dd>{{ listing.author.display_name }}</dd></div>
+      </dl>
+      <div class="detail-description">{{ listing.description|linebreaksbr }}</div>
+      {% if decision %}<p class="flash error">Причина отклонения: {{ decision.note }}</p>{% endif %}
+      <div class="form-actions">
+        {% if can_bookmark %}{% include 'partials/bookmark.html' %}{% endif %}
+        {% if can_edit %}<a class="btn btn-outline" href="{% url 'listing-edit' listing.pk %}">Редактировать</a>{% endif %}
+        {% if can_complete %}
+          <form method="post" action="{% url 'listing-complete' listing.pk %}">{% csrf_token %}<button class="btn btn-dark" type="submit">Вещь возвращена</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  <section id="comments" class="surface discussion" aria-labelledby="comments-title">
+    <h2 id="comments-title">Комментарии <span>{{ comments|length }}</span></h2>
+    {% for comment in comments %}
+      <article class="comment">
+        <div class="avatar" aria-hidden="true">{{ comment.author.display_name|first|upper }}</div>
+        <div class="comment-content">
+          <div class="comment-meta"><strong>{{ comment.author.display_name }}</strong><time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:'j E, H:i' }}</time></div>
+          <div>{{ comment.body|linebreaksbr }}</div>
+          {% if user.pk == comment.author_id or user.can_moderate %}
+            <form method="post" action="{% url 'comment-hide' comment.pk %}">
+              {% csrf_token %}<button class="text-link comment-hide" type="submit">Скрыть комментарий</button>
+            </form>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}<p class="muted">Комментариев пока нет.</p>{% endfor %}
+    {% if listing.status == 'published' %}
+      {% if user.is_authenticated %}
+        <form method="post" class="form-stack comment-form" action="{% url 'comment-create' listing.pk %}">
+          {% csrf_token %}
+          {% include 'partials/field.html' with field=comment_form.body %}
+          <button type="submit" class="btn btn-dark">Отправить комментарий</button>
+        </form>
+      {% else %}{% url 'listing-detail' listing.pk as detail_url %}
+        <p><a class="text-link" href="{% url 'login' %}?next={{ detail_url|urlencode }}%23comments">Войдите</a>, чтобы оставить комментарий.</p>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
