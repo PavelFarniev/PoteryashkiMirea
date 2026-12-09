@@ -99,9 +99,17 @@ class Listing(models.Model):
         )
 
     def can_edit(self, user):
-        return user.is_authenticated and user.pk == self.author_id and self.status in (
+        if not user.is_authenticated or user.pk != self.author_id or self.status not in (
             self.Status.PENDING, self.Status.PUBLISHED, self.Status.REJECTED,
-        )
+        ):
+            return False
+        return self.kind != self.Kind.FOUND or not self.return_claims.filter(
+            status=ReturnClaim.Status.ACCEPTED,
+        ).exists()
+
+    @property
+    def accepts_return_claims(self):
+        return self.kind == self.Kind.FOUND and self.status == self.Status.PUBLISHED
 
 
 class Comment(models.Model):
@@ -142,3 +150,34 @@ class ModerationAction(models.Model):
         ordering = ("-created_at", "-pk")
         verbose_name = "решение модератора"
         verbose_name_plural = "решения модераторов"
+
+
+class ReturnClaim(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "На рассмотрении"
+        ACCEPTED = "accepted", "Принята"
+        DECLINED = "declined", "Отклонена"
+        COMPLETED = "completed", "Вещь передана"
+
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="return_claims")
+    applicant = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="return_claims",
+    )
+    proof = models.TextField("Примета вещи", max_length=800)
+    handoff_note = models.CharField("Как забрать вещь", max_length=300, blank=True)
+    status = models.CharField(max_length=10, choices=Status, default=Status.PENDING)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+        constraints = [
+            models.UniqueConstraint(fields=("listing", "applicant"), name="unique_return_claim_applicant"),
+            models.UniqueConstraint(
+                fields=("listing",),
+                condition=models.Q(status__in=("accepted", "completed")),
+                name="unique_confirmed_return_claim",
+            ),
+        ]
+        verbose_name = "заявка на возврат"
+        verbose_name_plural = "заявки на возврат"
