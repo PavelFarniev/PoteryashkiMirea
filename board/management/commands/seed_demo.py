@@ -23,11 +23,13 @@ DEMO_LISTINGS = (
      "Скамейка у спортзала", "Прозрачная бутылка с голубой крышкой и петлёй."),
     ("notebook", "Бордовый блокнот", "lost", "study", "vernadskogo-86",
      "Читальный зал", "Блокнот с резинкой и заметками по математике. Вещь нашлась в читальном зале."),
+    (None, "Потерялись ключи с чёрным брелоком", "lost", "accessories", "vernadskogo-78",
+     "Главный вход", "Три ключа на кольце с чёрным брелоком. Могли остаться у гардероба в атриуме."),
 )
 
 
 class Command(BaseCommand):
-    help = "Создаёт шесть демонстрационных объявлений и пример комментария."
+    help = "Создаёт демонстрационные объявления, в том числе пару для подбора совпадений."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -50,11 +52,11 @@ class Command(BaseCommand):
                 image, title, kind, category, campus, location, description = DEMO_LISTINGS[index]
                 defaults = {
                     "kind": kind, "category": category, "campus": campus,
-                    "location": location, "description": description, "event_date": today - timedelta(days=index + 1),
+                    "location": location, "description": description, "event_date": today - timedelta(days=2 if image is None else index + 1),
                     "status": Listing.Status.RETURNED if image == "notebook" else Listing.Status.PUBLISHED,
                 }
                 listing, created = Listing.objects.get_or_create(author=author, title=title, defaults=defaults)
-                if created:
+                if created and image:
                     photo_path = Path(settings.BASE_DIR) / "static" / "board" / "demo" / f"{image}.webp"
                     with photo_path.open("rb") as photo_file:
                         listing.photo.save(photo_path.name, File(photo_file), save=True)

@@ -6,9 +6,9 @@
   <h1>Как вернуть вещь</h1>
   <p class="page-intro">Доска помогает студентам и сотрудникам найти потерянные вещи в кампусах РТУ МИРЭА.</p>
   <div class="steps">
-    <section class="surface step"><span class="section-icon">{% include 'partials/icon.html' with name='search' %}</span><h2>Проверьте доску</h2><p>Введите название вещи и выберите кампус. Сохраните подходящее объявление, чтобы открыть его позже.</p></section>
+    <section class="surface step"><span class="section-icon">{% include 'partials/icon.html' with name='search' %}</span><h2>Проверьте доску</h2><p>Введите название вещи и выберите кампус. Откройте карточку, чтобы проверить возможные совпадения.</p></section>
     <section class="surface step"><span class="section-icon">{% include 'partials/icon.html' with name='plus' %}</span><h2>Подайте объявление</h2><p>Опишите вещь, укажите место и дату. Фото поможет узнать её. Модератор проверит объявление перед публикацией.</p></section>
-    <section class="surface step"><span class="section-icon">{% include 'partials/icon.html' with name='comment' %}</span><h2>Договоритесь о возврате</h2><p>Уточните детали в комментариях. Когда вещь вернётся к владельцу, автор сможет закрыть объявление.</p></section>
+    <section class="surface step"><span class="section-icon">{% include 'partials/icon.html' with name='comment' %}</span><h2>Договоритесь о возврате</h2><p>Узнали свою вещь? Отправьте автору находки заявку с приметой. После передачи автор сможет закрыть объявление.</p></section>
   </div>
   <a class="btn btn-dark" href="{% url 'catalog' %}#listings">Открыть объявления</a>
 </div>
